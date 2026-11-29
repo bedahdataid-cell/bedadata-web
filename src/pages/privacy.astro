@@ -9,15 +9,19 @@
 //
 //    Isi juga mencakup ERP Studio (produk utama) karena satu perusahaan
 //    hanya butuh satu kebijakan privasi yang berlaku menyeluruh.
+//    🔴 29 Nov 2026: bagian 5b = ERP Studio versi web (app.bedahdata.online) — izin Google
+//    `drive.file`, salinan di perangkat, Mode Tim (token terenkripsi di server), laporan galat,
+//    asisten AI, dan pernyataan Google API Services User Data Policy (Limited Use) yang WAJIB
+//    ada untuk aplikasi berlogin Google. Ubah bila perilaku aplikasi berubah.
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 import { SITE, WA_DISPLAY, WA_NUMBER } from '../config';
 
 const title = 'Kebijakan Privasi | Bedah Data';
 const description =
-  'Bagaimana Bedah Data mengelola data: data usaha ERP Studio tersimpan di Google Drive milik pelanggan sendiri, data pembelian lewat Lynk.id, dan data masa coba serta kode lisensi.';
+  'Bagaimana Bedah Data mengelola data: data usaha ERP Studio tersimpan di Google Drive milik pelanggan sendiri, izin Google yang diminta aplikasi web, data pembelian lewat Lynk.id, serta data masa coba dan kode lisensi.';
 
-const diperbarui = '14 November 2026';
+const diperbarui = '29 November 2026';
 ---
 
 <Layout title={title} description={description}>
@@ -93,6 +97,71 @@ const diperbarui = '14 November 2026';
           karyawan) disimpan di akun <strong>Google Drive milik Anda sendiri</strong>. Kami tidak
           menyimpan salinan data keuangan atau data operasional pelanggan di server kami. Ini
           adalah prinsip inti produk kami: data usaha Anda tetap sepenuhnya di bawah kendali Anda.
+          Rincian untuk versi web, termasuk satu pengecualian yang Anda pilih sendiri (Mode Tim),
+          ada di bagian 5b.
+        </p>
+
+        <h2>5b. ERP Studio Versi Web (app.bedahdata.online)</h2>
+        <p>
+          ERP Studio versi web berjalan di peramban Anda dan menyimpan data usaha ke Google Sheets
+          di Google Drive milik Anda. Berikut data apa yang diakses, untuk apa, dan di mana disimpan.
+        </p>
+        <ul>
+          <li>
+            <strong>Izin Google yang diminta.</strong> Saat Anda masuk dengan Google, aplikasi
+            meminta: (1) <code>drive.file</code> &mdash; hanya untuk melihat, membuat, dan mengubah
+            <em>file yang dibuat atau Anda pilih untuk ERP Studio</em>; aplikasi <strong>tidak dapat
+            membuka file lain</strong> di Google Drive Anda; (2) alamat surel dan profil dasar
+            (nama, foto) untuk mengenali akun Anda. Data usaha dikirim langsung dari peramban Anda ke
+            Google Sheets, tidak melewati server kami.
+          </li>
+          <li>
+            <strong>Salinan di perangkat Anda.</strong> Supaya tetap bisa dipakai saat sinyal putus,
+            aplikasi menyimpan salinan data usaha dan perubahan yang belum terkirim di penyimpanan
+            peramban (IndexedDB) pada perangkat Anda. Salinan ini tidak dikirim ke kami dan terhapus
+            bila Anda menghapus data situs di peramban.
+          </li>
+          <li>
+            <strong>Mode Tim (opsional, diaktifkan oleh pemilik usaha).</strong> Agar staf dapat masuk
+            tanpa akun Google, pemilik memberi izin akses <code>drive.file</code> yang tetap berlaku
+            saat pemilik tidak sedang membuka aplikasi. Untuk itu kami menyimpan <strong>token akses
+            Google pemilik dalam keadaan terenkripsi</strong> di server kami (Cloudflare), bersama
+            surel pemilik, nama usaha, dan nama link tim, dan
+            memakainya <strong>hanya</strong> untuk meneruskan baca/tulis file ERP pemilik atas
+            permintaan staf yang sudah masuk. Data usaha hanya diteruskan, tidak disimpan di server,
+            kecuali status akun pengguna yang disimpan sebentar (paling lama 60 detik) untuk
+            memeriksa akun yang dinonaktifkan. Sandi, gaji, dan kunci rahasia tidak dikirim ke
+            perangkat staf. Pemilik dapat mematikan Mode Tim kapan saja (token kami hapus) dan
+            mencabut izin di
+            <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">pengaturan akun Google</a>.
+          </li>
+          <li>
+            <strong>Lisensi.</strong> Untuk memeriksa lisensi, kami menyimpan kode lisensi, ID basis
+            data (Google Sheets) yang terikat dengan kode tersebut, serta nama, surel, telepon, dan
+            nama usaha yang Anda isi. Status lisensi yang dikirim ke aplikasi ditandatangani secara
+            digital oleh server kami.
+          </li>
+          <li>
+            <strong>Laporan galat teknis.</strong> Bila terjadi galat, aplikasi mengirim laporan
+            singkat (jenis galat, versi aplikasi, waktu) <strong>tanpa isi data usaha</strong>,
+            supaya kami dapat memperbaikinya.
+          </li>
+          <li>
+            <strong>Asisten AI (opsional).</strong> Bila Anda mengisi kunci API penyedia AI sendiri
+            (misalnya Google Gemini), pertanyaan Anda beserta ringkasan data usaha yang relevan
+            dikirim ke penyedia tersebut dengan kunci Anda, dan tunduk pada ketentuan penyedia itu.
+            Kunci AI disimpan di Google Sheets milik Anda. Di Mode Tim, permintaan AI diteruskan
+            lewat server kami yang menambahkan kunci tersebut tanpa menyimpan isinya.
+          </li>
+        </ul>
+        <p>
+          <strong>Kepatuhan pada kebijakan Google.</strong> Penggunaan dan pemindahan informasi yang
+          diterima ERP Studio dari Google API mematuhi
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Kebijakan Data Pengguna Layanan Google API</a>,
+          termasuk ketentuan <em>Limited Use</em>. Data dari Google hanya dipakai untuk menjalankan
+          fitur ERP Studio yang Anda gunakan; tidak dipakai untuk iklan, tidak dijual, dan tidak
+          dibaca oleh tim kami kecuali atas permintaan Anda (misalnya saat Anda meminta bantuan),
+          untuk keamanan, atau bila diwajibkan hukum.
         </p>
 
         <h2>6. Alat Gratis di Situs Web</h2>
@@ -118,7 +187,11 @@ const diperbarui = '14 November 2026';
           Jika Anda ingin meminta penghapusan data yang terkait dengan Anda (misalnya data
           pembelian, masa coba, atau percakapan sebagai calon pelanggan), silakan hubungi kami
           melalui kontak di bawah dan kami akan memprosesnya dalam waktu yang wajar. Data usaha
-          Anda di Google Drive sepenuhnya Anda kendalikan sendiri.
+          Anda di Google Drive sepenuhnya Anda kendalikan sendiri. Untuk versi web, Anda juga dapat
+          mencabut izin ERP Studio kapan saja di
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">pengaturan akun Google</a>;
+          token Mode Tim yang kami simpan ikut terhapus saat Mode Tim dimatikan atau saat Anda
+          meminta penghapusan.
         </p>
 
         <h2>8. Perubahan Kebijakan</h2>
