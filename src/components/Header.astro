@@ -3,7 +3,7 @@
 // HEADER — logo, menu navigasi, dan tombol WhatsApp.
 // Di HP menu berubah jadi tombol hamburger yang membuka panel penuh.
 // ============================================================================
-import { NAV, tautanBeli } from '../config';
+import { NAV, tautanBeli, APP_ERP } from '../config';
 import { BAHASA, jalur, jalurNetral, t, type Bahasa } from '../i18n/ui';
 
 interface Props {
@@ -108,7 +108,7 @@ const pilihanBahasa = (['id', 'en'] as const).map((b) => ({
 
       <!-- Tombol WhatsApp versi HP: ikut di dalam panel menu -->
       <a
-        href={bahasa === 'en' ? tautanBeli('gratis', true) : '/beli/?paket=gratis'}
+        href={bahasa === 'en' ? tautanBeli('gratis', true) : APP_ERP}
         class="btn btn-primary cta-mobile"
         target={bahasa === 'en' ? '_blank' : undefined}
         rel={bahasa === 'en' ? 'noopener' : undefined}
@@ -136,7 +136,7 @@ const pilihanBahasa = (['id', 'en'] as const).map((b) => ({
     }
 
     <a
-      href={bahasa === 'en' ? tautanBeli('gratis', true) : '/beli/?paket=gratis'}
+      href={bahasa === 'en' ? tautanBeli('gratis', true) : APP_ERP}
       class="btn btn-primary cta-desktop"
       target={bahasa === 'en' ? '_blank' : undefined}
       rel={bahasa === 'en' ? 'noopener' : undefined}

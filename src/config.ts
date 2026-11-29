@@ -194,6 +194,11 @@ export const LYNK = {
 
 export type KunciPaket = keyof typeof LYNK;
 
+// 🟢 ERP Studio versi web (V3) — owner 30 Nov 2026: semua tombol "Coba Gratis" langsung ke aplikasi.
+//    Trial 3 hari dimulai di dalam aplikasi (tanpa Lynk). Standar & Pro tetap dibayar lewat Lynk,
+//    lalu kodenya ditempel di aplikasi. `LYNK.gratis` tidak dipakai tombol lagi.
+export const APP_ERP = 'https://app.bedahdata.online/';
+
 // Promo akhir tahun. `sampai` = batas akhir (WIB). Setelah itu harga coret menjadi harga resmi.
 export const PROMO = {
   sampai: '2026-12-31T23:59:59+07:00',
@@ -319,6 +324,7 @@ export const CUSTOM = {
  * selain itu jatuh ke WhatsApp dengan pesan paket tersebut.
  */
 export function tautanBeli(kunci: KunciPaket, en = false): string {
+  if (kunci === 'gratis') return APP_ERP;
   const url = LYNK[kunci];
   if (url) return url;
   const paket = PAKET.find((p) => p.kunci === kunci)!;

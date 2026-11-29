@@ -7,7 +7,7 @@
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 import BantuanMeet from '../components/BantuanMeet.astro';
-import { SITE } from '../config';
+import { SITE, APP_ERP } from '../config';
 import { VIDEO, PLAYLIST_URL } from '../data/tutorial';
 import { TAHAP_UTAMA, JALUR_SEGMEN, LANJUTAN } from '../data/jalur';
 
@@ -59,7 +59,7 @@ const schema = {
         Pilih jenis usaha Anda supaya ada tahap khas yang cocok.
       </p>
       <p class="tombol-tengah">
-        <a href="/beli/?paket=gratis" class="btn btn-primary" data-sumber="belajar-coba">Coba Gratis 3 Hari</a>
+        <a href={APP_ERP} class="btn btn-primary" data-sumber="belajar-coba">Coba Gratis 3 Hari</a>
       </p>
       <p class="prasyarat">Yang Anda butuhkan: akun Google (gratis) dan sekitar 30 menit untuk pemasangan pertama.</p>
     </div>

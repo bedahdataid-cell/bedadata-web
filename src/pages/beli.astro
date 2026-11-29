@@ -18,9 +18,6 @@ const title = 'Beli ERP Studio: Free, Standar, atau Pro | Bedah Data';
 const description =
   'Pilih paket ERP Studio, lihat apa yang Anda dapat setelah membayar, lalu lanjut ke pembayaran. Bayar sekali, dan data tersimpan di Google Drive Anda sendiri.';
 
-const VIDEO_P1 = 'https://youtu.be/q5JDshq4Gf0';
-const VIDEO_P2 = 'https://youtu.be/OpnmtzTc_0k';
-const PDF_PANDUAN = 'https://drive.google.com/file/d/1bLI39CE352VaBfmioKw2RFPmz1WJ6gGx/view?usp=sharing';
 
 const lewatLynk = (k: keyof typeof LYNK) => Boolean(LYNK[k]);
 const waBantuan = waLink('Halo Bedah Data, saya mau tanya sebelum membeli ERP Studio');
@@ -63,7 +60,7 @@ const waBantuan = waLink('Halo Bedah Data, saya mau tanya sebelum membeli ERP St
               <a
                 href={tautanBeli(p.kunci)}
                 class={`btn ${p.populer ? 'btn-primary' : 'btn-ghost'}`}
-                target="_blank"
+                target={p.kunci === 'gratis' ? undefined : '_blank'}
                 rel="noopener"
                 data-sumber={`beli-${p.kunci}`}
               >
@@ -75,7 +72,7 @@ const waBantuan = waLink('Halo Bedah Data, saya mau tanya sebelum membeli ERP St
               </a>
               <p class="via">
                 {p.kunci === 'gratis'
-                  ? 'Gratis, tidak ada pembayaran. Lynk.id hanya meminta data Anda untuk mengirimkan tautan ERP Studio.'
+                  ? 'Gratis, tanpa pembayaran. Langsung buka aplikasinya, masuk dengan akun Google Anda, lalu pilih Mulai Trial 3 Hari.'
                   : lewatLynk(p.kunci)
                   ? 'Pembayaran diproses di Lynk.id, lalu Anda kembali ke langkah berikutnya.'
                   : 'Pembayaran lewat Lynk.id segera dibuka. Untuk sementara, kami layani lewat WhatsApp.'}
@@ -101,17 +98,11 @@ const waBantuan = waLink('Halo Bedah Data, saya mau tanya sebelum membeli ERP St
         <div class="card reveal">
           <h3>Yang Anda terima</h3>
           <ul class="checklist">
-            <li>Tautan ERP Studio untuk disalin ke akun Google Anda sendiri</li>
-            <li>Kode lisensi Standar atau Pro, dikirim lewat WhatsApp setelah bukti pembayaran kami periksa</li>
-            <li>Dua video panduan: cara memasang dan mencoba gratis, lalu cara mengaktifkan kode</li>
-            <li>Panduan PDF bergambar, lengkap dengan nomor di setiap tombol yang perlu diklik</li>
+            <li>Kode lisensi Standar atau Pro, dikirim ke email yang Anda isi saat membayar</li>
+            <li>Akses ERP Studio di <strong>app.bedahdata.online</strong>, bisa dibuka dari HP maupun laptop, tanpa memasang apa pun</li>
+            <li><a href="/mulai/">Panduan mulai</a> langkah demi langkah, dari masuk pertama sampai memasukkan kode</li>
             <li>Bantuan lewat WhatsApp bila ada langkah yang membingungkan</li>
           </ul>
-          <p class="tautan-bantu">
-            <a href={VIDEO_P1} target="_blank" rel="noopener">Video 1: pasang dan coba gratis</a> ·
-            <a href={VIDEO_P2} target="_blank" rel="noopener">Video 2: aktifkan kode</a> ·
-            <a href={PDF_PANDUAN} target="_blank" rel="noopener">Panduan PDF</a>
-          </p>
         </div>
 
         <ol class="langkah-beli">
@@ -122,13 +113,13 @@ const waBantuan = waLink('Halo Bedah Data, saya mau tanya sebelum membeli ERP St
           </li>
           <li class="card reveal" style="--reveal-delay:120ms">
             <span class="nomor-bulat" aria-hidden="true">2</span>
-            <h3>Kirim bukti pembayaran ke WhatsApp</h3>
-            <p>Sebutkan nama usaha dan paket yang dibeli. Kami mencocokkannya dengan pesanan, lalu mengirim kode lisensi lewat WhatsApp pada jam kerja.</p>
+            <h3>Terima kode lisensi lewat email</h3>
+            <p>Kode dikirim ke email yang Anda isi di Lynk, biasanya dalam beberapa menit. Belum masuk? Cek folder Spam, atau hubungi kami lewat WhatsApp.</p>
           </li>
           <li class="card reveal" style="--reveal-delay:180ms">
             <span class="nomor-bulat" aria-hidden="true">3</span>
             <h3>Tempel kode di ERP Studio</h3>
-            <p>Klik <strong>Aktifkan lisensi penuh</strong>, tempel kode, selesai. Data selama masa coba tetap utuh, dan Anda tidak perlu memasang ulang.</p>
+            <p>Buka <strong>app.bedahdata.online</strong>, masuk, klik <strong>Aktifkan lisensi penuh</strong>, tempel kode, selesai. Data selama masa coba tetap utuh, dan Anda tidak perlu memasang ulang.</p>
           </li>
         </ol>
       </div>

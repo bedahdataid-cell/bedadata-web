@@ -12,7 +12,7 @@ import Layout from '../layouts/Layout.astro';
 import Faq from '../components/Faq.astro';
 import CtaAkhir from '../components/CtaAkhir.astro';
 import Harga from '../components/Harga.astro';
-import { SITE, waLink } from '../config';
+import { SITE, waLink, APP_ERP } from '../config';
 import { SEGMEN_ISI } from '../data/segmen';
 import { faqSchema } from '../data/faq';
 import { PAKET, PERSEN_PERAWATAN, biayaPerawatan } from '../config';
@@ -77,7 +77,7 @@ const schema = [
       <h1>{isi.h1}</h1>
       <p class="intro">{isi.intro}</p>
       <div class="tombol">
-        <a href="/beli/?paket=gratis" class="btn btn-primary" data-sumber={`segmen-${isi.slug}-gratis`}>
+        <a href={APP_ERP} class="btn btn-primary" data-sumber={`segmen-${isi.slug}-gratis`}>
           Coba Gratis 3 Hari
         </a>
         <a href={waLink(isi.pesanWa)} class="btn btn-onDark" target="_blank" rel="noopener" data-sumber={`segmen-${isi.slug}-wa`}>Tanya lewat WhatsApp</a>

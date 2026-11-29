@@ -12,7 +12,7 @@ import Harga from '../components/Harga.astro';
 import GaleriFitur from '../components/GaleriFitur.astro';
 import VideoFasad from '../components/VideoFasad.astro';
 import IkonYoutube from '../components/IkonYoutube.astro';
-import { SITE, SEGMEN, PAKET, PROMO, waLink, tautanBeli } from '../config';
+import { SITE, SEGMEN, PAKET, PROMO, waLink, tautanBeli, APP_ERP } from '../config';
 import { FAQ_UMUM, faqSchema } from '../data/faq';
 import { PERSEN_PERAWATAN, biayaPerawatan } from '../config';
 const _std = PAKET.find((p) => p.kunci === 'standar')!.harga;
@@ -145,7 +145,7 @@ const pilar = [
 const langkah = [
   {
     judul: 'Coba gratis 3 hari',
-    isi: 'Salin ERP Studio ke Google Drive Anda sendiri dan coba dengan data Anda. <a href="/tutorial/">Video panduan</a> memandu langkah demi langkah, dan kalau ragu Anda bisa bertanya lewat WhatsApp. Kalau ternyata belum cocok, tidak apa-apa.',
+    isi: 'Buka ERP Studio di app.bedahdata.online, masuk dengan akun Google, dan coba dengan data Anda. Datanya tersimpan di Google Drive Anda sendiri. <a href="/mulai/">Panduan mulai</a> memandu langkah demi langkah, dan kalau ragu Anda bisa bertanya lewat WhatsApp. Kalau ternyata belum cocok, tidak apa-apa.',
   },
   {
     judul: 'Data lama tidak hangus',
@@ -173,7 +173,7 @@ const langkah = [
           Anda didampingi orang sungguhan lewat WhatsApp sampai semuanya berjalan.
         </p>
         <div class="tombol">
-          <a href="/beli/?paket=gratis" class="btn btn-primary" data-sumber="hero-gratis"
+          <a href={APP_ERP} class="btn btn-primary" data-sumber="hero-gratis"
             >Coba Gratis 3 Hari</a
           >
           <a

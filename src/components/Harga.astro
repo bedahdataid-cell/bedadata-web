@@ -47,7 +47,7 @@ const labelRekomendasi = en ? 'Most complete' : 'Paling lengkap';
           ))}
         </ul>
         <a
-          href={en ? tautanBeli(paket.kunci, en) : `/beli/?paket=${paket.kunci}`}
+          href={en || paket.kunci === 'gratis' ? tautanBeli(paket.kunci, en) : `/beli/?paket=${paket.kunci}`}
           class={`btn ${paket.populer ? 'btn-primary' : 'btn-ghost'}`}
           target={en ? '_blank' : undefined}
           rel={en ? 'noopener' : undefined}

@@ -7,7 +7,7 @@
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 import CtaAkhir from '../components/CtaAkhir.astro';
-import { SITE } from '../config';
+import { SITE, APP_ERP } from '../config';
 import { KATEGORI, VIDEO, PLAYLIST_URL } from '../data/tutorial';
 
 const title = 'Video Tutorial ERP Studio: Cara Pakai dari Nol | Bedah Data';
@@ -45,7 +45,7 @@ const schema = {
         butuhkan, klik gambarnya, dan <mark class="stabilo">video langsung diputar di sini</mark>.
       </p>
       <p class="tombol-tengah">
-        <a href="/beli/?paket=gratis" class="btn btn-primary" data-sumber="tutorial-hero-gratis">Coba Gratis 3 Hari</a>
+        <a href={APP_ERP} class="btn btn-primary" data-sumber="tutorial-hero-gratis">Coba Gratis 3 Hari</a>
       </p>
       <a class="tautan-playlist" href={PLAYLIST_URL} target="_blank" rel="noopener">
         Buka semua di YouTube

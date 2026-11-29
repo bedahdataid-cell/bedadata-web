@@ -4,11 +4,11 @@
 // Muncul setelah pengunjung menggulir melewati layar pertama (CSS scroll-driven,
 // tanpa JS). Browser lama: langsung tampil. Tidak dipasang di /beli/.
 // ============================================================================
-import { waLink } from '../config';
+import { waLink, APP_ERP } from '../config';
 ---
 
 <div class="cta-melekat" role="region" aria-label="Mulai coba">
-  <a href="/beli/?paket=gratis" class="cm-utama" data-sumber="melekat-gratis">Coba Gratis 3 Hari</a>
+  <a href={APP_ERP} class="cm-utama" data-sumber="melekat-gratis">Coba Gratis 3 Hari</a>
   <a
     href={waLink('Halo Bedah Data, saya mau tanya soal ERP Studio.')}
     class="cm-wa"

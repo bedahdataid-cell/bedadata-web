@@ -12,7 +12,7 @@ import Layout from '../layouts/Layout.astro';
 import Harga from '../components/Harga.astro';
 import CtaAkhir from '../components/CtaAkhir.astro';
 import Faq from '../components/Faq.astro';
-import { CUSTOM, PAKET, PROMO, SITE, waLink } from '../config';
+import { CUSTOM, PAKET, PROMO, SITE, waLink, APP_ERP } from '../config';
 import { faqSchema } from '../data/faq';
 import { PERSEN_PERAWATAN, biayaPerawatan } from '../config';
 const _std = PAKET.find((p) => p.kunci === 'standar')!.harga;
@@ -72,7 +72,7 @@ const schema = faqSchema(faqHarga, `${SITE.url}/harga#faq`);
         gratis, dan aplikasi tetap berjalan walau perawatannya tidak diperpanjang.
       </p>
       <p class="tombol-tengah">
-        <a href="/beli/?paket=gratis" class="btn btn-primary" data-sumber="harga-hero-gratis">Coba Gratis 3 Hari</a>
+        <a href={APP_ERP} class="btn btn-primary" data-sumber="harga-hero-gratis">Coba Gratis 3 Hari</a>
       </p>
     </div>
   </section>
