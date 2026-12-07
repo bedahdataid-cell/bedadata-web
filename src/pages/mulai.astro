@@ -33,7 +33,7 @@ const bagianB: Langkah[] = [
   { judul: 'Ambil kode lisensi dari email', pengantar: 'Setelah pembayaran, kode dikirim otomatis ke email yang Anda isi saat membeli, biasanya dalam beberapa menit. Cek juga folder Spam atau Promosi.', butir: ['Buka email berjudul "Kode lisensi ERP Studio".', 'Salin kodenya (format ERP-XXXXX-XXXXX-XXXXX-XX).'], gambar: [] },
   { judul: 'Tekan "Aktifkan lisensi penuh"', pengantar: 'Masuk dulu ke ERP di app.bedahdata.online seperti biasa.', butir: ['Tekan tulisan Aktifkan lisensi penuh di bagian atas halaman.'], gambar: [{ f: 'web_aktifkan', alt: 'Tulisan Aktifkan lisensi penuh di bagian atas halaman' }] },
   { judul: 'Tempel kode lisensi', pengantar: 'Kode pada gambar diburamkan. Satu kode hanya untuk satu database. Data yang Anda isi selama trial tetap ada.', butir: ['Tempel kode di kolom.', 'Tekan Aktifkan.'], gambar: [{ f: 'web_tempel_kode', alt: 'Kotak Aktivasi Lisensi: tempel kode lalu Aktifkan' }] },
-  { judul: 'Pastikan paket sudah aktif', pengantar: 'Naik dari Standar ke Pro? Masukkan kode Pro di tab yang sama.', butir: ['Buka menu Pengaturan (di HP, tekan dulu tombol menu di kiri atas).', 'Buka tab Lisensi, lalu tekan Refresh Status. Paket Anda tampil di baris Paket.'], gambar: [{ f: 'web_menu_pengaturan', alt: 'Menu Pengaturan' }, { f: 'web_status_lisensi', alt: 'Tab Lisensi dengan tombol Refresh Status' }] },
+  { judul: 'Pastikan paket sudah aktif', pengantar: 'Naik dari Standar ke Pro? Masukkan kode Pro di tab yang sama.', butir: ['Tekan Pengaturan. Di HP ada di menu bawah (geser ke samping), di laptop di menu kiri.', 'Buka tab Lisensi, lalu tekan Refresh Status. Paket Anda tampil di baris Paket.'], gambar: [{ f: 'web_menu_pengaturan', alt: 'Menu Pengaturan' }, { f: 'web_status_lisensi', alt: 'Tab Lisensi dengan tombol Refresh Status' }] },
 ];
 
 const tanya = [
@@ -182,7 +182,8 @@ const tanya = [
   .langkah p { margin: 0 0 8px; font-size: 15.5px; }
   .butir { margin: 0 0 12px; padding-left: 22px; font-size: 15.5px; }
   .butir li { margin-bottom: 4px; }
-  .gbr { margin: 6px auto 0; width: fit-content; max-width: 100%; }
+  .gbr { margin: 6px auto 0; width: min(100%, 360px); padding-bottom: 36px; }
+  .gbr[data-perbesar]::after { top: auto; bottom: 0; right: 50%; transform: translateX(50%); white-space: nowrap; }
   .gbr img { margin: 0 !important; }
   .langkah img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #dfe7e3; margin-top: 6px; }
   .kartu-bantu { text-align: center; }
