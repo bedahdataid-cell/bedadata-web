@@ -16,8 +16,7 @@ const description =
 // Isi setelah video diunggah ke YouTube.
 const VIDEO_BELI = 'https://youtu.be/oK7Ysm9DE8U';
 const ADA_VIDEO = !VIDEO_BELI.includes('VIDEO_BELI_ID');
-const VIDEO_PASANG = 'https://youtu.be/q5JDshq4Gf0';
-const VIDEO_KODE = 'https://youtu.be/OpnmtzTc_0k';
+const VIDEO_KODE = 'https://youtu.be/iscJK5lGeqs';
 
 type Langkah = { judul: string; isi: string; butir?: string[]; gambar: string; alt: string };
 
@@ -84,7 +83,7 @@ const tanya = [
   { q: 'Saya salah mengisi email.', a: 'Hubungi kami lewat WhatsApp sebelum 10 menit berlalu atau setelah pembayaran, sebutkan email yang benar, dan kami kirim kodenya ke sana.' },
   { q: 'Pembayaran saya kedaluwarsa atau gagal.', a: 'Ulangi dari langkah 1. Pesanan yang tidak dibayar tidak menagih apa pun dan tidak menghasilkan kode.' },
   { q: 'Bisakah dikembalikan setelah dibeli?', a: 'Kode lisensi adalah produk digital yang langsung dapat dipakai, sehingga tidak ada pengembalian dana. Karena itu, coba dulu gratis 3 hari sebelum membeli.' },
-  { q: 'Setelah dapat kode, apa langkah berikutnya?', a: 'Pasang ERP Studio kalau belum, lalu masukkan kodenya. Semua langkah bergambar ada di halaman Panduan Mulai.' },
+  { q: 'Setelah dapat kode, apa langkah berikutnya?', a: 'Buka app.bedahdata.online, masuk dengan akun Google, lalu masukkan kodenya. Semua langkah bergambar ada di halaman Panduan Mulai.' },
 ];
 ---
 
@@ -122,12 +121,11 @@ const tanya = [
   <section class="tinted">
     <div class="wrap-narrow">
       <div class="kartu-lanjut card">
-        <h2>Sudah punya kode? Lanjut ke pemasangan</h2>
-        <p>Pasang ERP Studio di Google Drive Anda, lalu masukkan kode lisensinya.</p>
+        <h2>Sudah punya kode? Lanjut aktifkan</h2>
+        <p>Buka app.bedahdata.online, masuk dengan akun Google, lalu masukkan kode lisensinya.</p>
         <div class="tautan-baris">
           <a class="btn btn-primary" href="/mulai/" data-sumber="carabayar-mulai">Panduan Mulai bergambar</a>
-          <a class="btn btn-ghost" href={VIDEO_PASANG} target="_blank" rel="noopener" data-sumber="carabayar-video-pasang">&#9654; Video pasang ERP</a>
-          <a class="btn btn-ghost" href={VIDEO_KODE} target="_blank" rel="noopener" data-sumber="carabayar-video-kode">&#9654; Video memasukkan kode</a>
+          <a class="btn btn-ghost" href={VIDEO_KODE} target="_blank" rel="noopener" data-sumber="carabayar-video-kode">&#9654; Video: memakai dan memasukkan kode</a>
         </div>
       </div>
     </div>

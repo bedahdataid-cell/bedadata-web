@@ -14,7 +14,7 @@ const description =
   'Panduan mulai ERP Studio versi web: buka app.bedahdata.online, masuk dengan akun Google, siapkan database di Google Drive Anda, coba 3 hari, lalu aktifkan dengan kode lisensi.';
 
 const VIDEO_A = 'https://youtu.be/q5JDshq4Gf0';
-const VIDEO_B = 'https://youtu.be/OpnmtzTc_0k';
+const VIDEO_B = 'https://youtu.be/iscJK5lGeqs';
 const PDF = 'https://drive.google.com/file/d/1bLI39CE352VaBfmioKw2RFPmz1WJ6gGx/view';
 
 type Langkah = { judul: string; pengantar?: string; butir: string[]; gambar: { f: string; alt: string }[] };
@@ -70,7 +70,7 @@ const tanya = [
         <p>Siapkan akun Google yang akan menyimpan data usaha Anda. Belum membeli? Mulai saja dengan masa coba 3 hari, atau lihat <a href="/cara-bayar/">cara membeli dan membayar lewat Lynk</a>.</p>
         <div class="tautan-video">
           <a class="btn btn-primary" href={APP_ERP} data-sumber="mulai-buka-app">Buka app.bedahdata.online</a>
-          <a class="btn btn-ghost" href={VIDEO_B} target="_blank" rel="noopener" data-sumber="mulai-video-b">&#9654; Video: memasukkan kode lisensi</a>
+          <a class="btn btn-ghost" href={VIDEO_B} target="_blank" rel="noopener" data-sumber="mulai-video-b">&#9654; Video: coba gratis dan memasukkan kode</a>
         </div>
         <p class="lompat">Lompat ke: <a href="#bagian-a">A. Mulai dan coba gratis (8 langkah)</a> · <a href="#bagian-b">B. Memasukkan kode lisensi (5 langkah)</a> · <a href="#tanya">Pertanyaan umum</a> · <a href="#versi-lama">Pengguna versi lama</a></p>
     </div>
@@ -101,7 +101,7 @@ const tanya = [
       <div class="sec-head reveal">
         <span class="eyebrow">Bagian B</span>
         <h2>Mengaktifkan kode lisensi Standar atau Pro</h2>
-        <p>Sudah punya kode dari email? Mulai dari sini. Video: <a href={VIDEO_B} target="_blank" rel="noopener">cara memasukkan kode</a>.</p>
+        <p>Sudah punya kode dari email? Mulai dari sini. Video: <a href={VIDEO_B} target="_blank" rel="noopener">coba gratis dan memasukkan kode</a>.</p>
       </div>
       <ol class="langkah">
         {bagianB.map((l, i) => (

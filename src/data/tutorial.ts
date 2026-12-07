@@ -45,8 +45,7 @@ export const KATEGORI: KategoriTutorial[] = [
 ];
 
 export const VIDEO: VideoTutorial[] = [
-  { id: 'q5JDshq4Gf0', no: 'P1', kat: 'mulai', durasi: '2:59', judul: 'Pasang ERP Studio dan Coba Gratis 3 Hari', ket: 'Salin ERP ke Google Drive Anda, beri izin Google, setup awal, mulai trial, dan siapkan database.' },
-  { id: 'OpnmtzTc_0k', no: 'P2', kat: 'mulai', durasi: '1:50', judul: 'Aktifkan Kode Lisensi Standar atau Pro', ket: 'Memasukkan kode lisensi ke ERP yang sudah terpasang; data selama trial tetap utuh.' },
+  { id: 'iscJK5lGeqs', no: 'P1', kat: 'mulai', durasi: '1:58', judul: 'Coba Gratis 3 Hari dan Aktifkan Kode Lisensi', ket: 'Versi web: masuk dengan Google, isi data usaha, mulai trial, lalu masukkan kode lisensi dari email.' },
   { id: 'd8pCtE1wbTY', no: '#1', kat: 'mulai', durasi: '1:52', judul: 'Mulai Pakai dari Nol: Setup sampai Siap Dipakai', ket: 'Setup, trial, login, siapkan modul, dan isi identitas usaha.' },
 
   { id: 'Ca2x3bwPz0Q', no: '#2', kat: 'master', durasi: '1:46', judul: 'Master Data 1: Kategori Produk dan Gudang', ket: 'Menu Master Data, menambah, mengubah, dan menghapus kategori; gudang beserta alamatnya.' },

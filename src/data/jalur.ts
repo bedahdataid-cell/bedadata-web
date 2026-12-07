@@ -24,8 +24,8 @@ export interface TahapJalur {
 
 // Jalur utama — urutan: pasang → data → jual → (khas jenis usaha) → baca angka
 export const TAHAP_UTAMA: TahapJalur[] = [
-  { id: 'pasang', judul: 'Pasang dan coba', waktu: 'Hari 1 · ±30 menit',
-    tujuan: 'ERP Studio berjalan di Google Drive Anda dan siap dipakai.', video: ['P1', '#1'] },
+  { id: 'pasang', judul: 'Buka dan coba', waktu: 'Hari 1 · ±30 menit',
+    tujuan: 'ERP Studio terbuka di browser, datanya di Google Drive Anda, dan siap dipakai.', video: ['P1', '#1'] },
   { id: 'data', judul: 'Isi produk dan pelanggan pertama', waktu: 'Hari 1',
     tujuan: 'Ada produk dan pelanggan yang bisa dipakai untuk mencatat penjualan.', video: ['#6', '#4'] },
   { id: 'jual', judul: 'Catat penjualan dan pembayaran', waktu: 'Hari 2',
