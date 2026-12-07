@@ -1,8 +1,8 @@
 ---
 // ============================================================================
-// PANDUAN MULAI — alur pembeli dari tautan sampai ERP aktif.
-// 🔴 Tanpa angka harga di halaman ini. Penjelasan layar "Google belum
-//    memverifikasi" wajib ada SEBELUM pembeli sampai di sana.
+// PANDUAN MULAI — alur pembeli versi web (app.bedahdata.online).
+// Tanpa angka harga di halaman ini. Nama tombol harus sama dengan di aplikasi;
+// gambar web_*.webp dipotret ulang lewat video-tools/rekam/ambil_mulai.mjs.
 // ============================================================================
 import Layout from '../layouts/Layout.astro';
 import BantuanMeet from '../components/BantuanMeet.astro';
@@ -15,33 +15,31 @@ const description =
 
 const VIDEO_A = 'https://youtu.be/q5JDshq4Gf0';
 const VIDEO_B = 'https://youtu.be/iscJK5lGeqs';
-const PDF = 'https://drive.google.com/file/d/1bLI39CE352VaBfmioKw2RFPmz1WJ6gGx/view';
+const PDF = '/panduan-pembeli-erp-studio.pdf';
+const PDF_LAMA = 'https://drive.google.com/file/d/1bLI39CE352VaBfmioKw2RFPmz1WJ6gGx/view';
 
 type Langkah = { judul: string; pengantar?: string; butir: string[]; gambar: { f: string; alt: string }[] };
 
 const bagianA: Langkah[] = [
-  { judul: 'Buka app.bedahdata.online', pengantar: 'ERP Studio sekarang berjalan langsung di browser, di HP maupun laptop. Tidak ada yang perlu dipasang atau disalin.', butir: ['Buka alamat app.bedahdata.online di Chrome, Safari, atau browser lain.', 'Di HP, Anda bisa memilih menu browser lalu Tambahkan ke layar utama supaya ERP terbuka seperti aplikasi.'], gambar: [] },
-  { judul: 'Masuk dengan akun Google', pengantar: 'Pakai akun Google yang akan menyimpan data usaha Anda. ERP hanya meminta izin untuk file yang dibuat atau Anda pilih untuk ERP Studio, bukan seluruh isi Google Drive Anda.', butir: ['Klik Lanjutkan dengan Google.', 'Pilih akun Google Anda, lalu izinkan akses yang diminta.'], gambar: [] },
-  { judul: 'Setup awal: isi data usaha', pengantar: 'Database dibuat di Google Drive Anda; tunggu sekitar 1 menit. Password dibuat dan diketik sendiri oleh Anda; kami tidak pernah memintanya.', butir: ['Isi Nama Bisnis.', 'Isi Nama Anda (Owner).', 'Buat Username Anda sendiri.', 'Buat Password Anda sendiri (minimal 4 karakter).', 'Klik Siapkan & Lanjutkan.'], gambar: [{ f: 'p11_1', alt: 'Formulir setup awal: nama bisnis, nama owner, username, password' }] },
-  { judul: 'Data tersimpan di Google Drive Anda sendiri', pengantar: 'Data usaha Anda tidak disimpan di server kami. Semuanya ada di akun Google Anda sendiri.', butir: ['Setelah Siapkan & Lanjutkan, ERP membuat folder dan database di Google Drive Anda.', 'Anda bisa melihat dan mencadangkan filenya kapan saja lewat drive.google.com.'], gambar: [{ f: 'p12_1', alt: 'Folder ERP di Google Drive milik Anda' }] },
-  { judul: 'Pilih Mulai Trial 3 Hari', pengantar: 'Selama 3 hari semua fitur terbuka. Kalau Anda sudah punya kode lisensi, pilih Sudah Punya Lisensi atau lompat ke Bagian B.', butir: ['Klik Mulai Trial 3 Hari.'], gambar: [{ f: 'p12_2', alt: 'Pilihan Mulai Trial 3 Hari' }] },
-  { judul: 'Isi data trial', pengantar: 'Nama PIC dan nama bisnis terisi otomatis dari langkah sebelumnya.', butir: ['Isi Email Anda.', 'Isi No. HP / WhatsApp.', 'Pilih Bidang Usaha.', 'Klik Mulai Trial Gratis.'], gambar: [{ f: 'p13_1', alt: 'Formulir data trial: email, nomor HP, bidang usaha' }] },
-  { judul: 'Masuk ke aplikasi', pengantar: 'Username sudah terisi otomatis.', butir: ['Ketik Password Anda.', 'Klik Masuk ke Dashboard.'], gambar: [{ f: 'p14_1', alt: 'Layar masuk dengan username terisi dan kolom password' }] },
-  { judul: 'Siapkan semua modul (sekali saja)', pengantar: 'Jangan menutup halaman sebelum selesai. Setelah ini Anda boleh membuka Pengaturan dan modul lainnya.', butir: ['Di Dashboard klik Siapkan Sekarang.', 'Tunggu sampai kartu itu hilang dan muncul "Semua database siap". Biasanya 1 sampai 3 menit.'], gambar: [{ f: 'p15_1', alt: 'Kartu Siapkan Sekarang di Dashboard' }] },
+  { judul: 'Buka app.bedahdata.online, masuk dengan Google', pengantar: 'Tidak ada yang perlu dipasang atau disalin. Pakai akun Google yang akan menyimpan data usaha Anda.', butir: ['Buka app.bedahdata.online di browser HP atau laptop.', 'Tekan Lanjutkan dengan Google, pilih akun, lalu izinkan akses yang diminta.', 'Di HP, lewat menu browser Anda bisa memilih Tambahkan ke layar utama supaya ERP terbuka seperti aplikasi.'], gambar: [{ f: 'web_masuk_google', alt: 'Tombol Lanjutkan dengan Google di app.bedahdata.online' }] },
+  { judul: 'Isi data usaha (pertama kali saja)', pengantar: 'Database dibuat di Google Drive Anda sendiri; tunggu sampai selesai. Password dibuat dan diketik sendiri oleh Anda, kami tidak pernah memintanya.', butir: ['Isi Nama Bisnis dan Nama Anda.', 'Buat Username dan Password (minimal 4 karakter).', 'Tekan Siapkan & Lanjutkan.'], gambar: [{ f: 'web_setup', alt: 'Formulir setup awal: nama bisnis, nama owner, username, password' }] },
+  { judul: 'Pilih cara mulai', pengantar: 'Belum membeli: pilih Mulai Trial 3 Hari, semua modul terbuka. Sudah punya kode dari email: pilih Sudah Punya Lisensi, tempel kodenya, lalu lanjut ke langkah 5.', butir: ['Tekan Mulai Trial 3 Hari.'], gambar: [{ f: 'web_pilih_trial', alt: 'Pilihan Mulai Trial 3 Hari atau Sudah Punya Lisensi' }] },
+  { judul: 'Isi data trial', pengantar: 'Nama PIC dan nama bisnis terisi otomatis dari langkah sebelumnya.', butir: ['Isi Email.', 'Isi No. HP / WhatsApp.', 'Pilih Bidang Usaha.', 'Tekan Mulai Trial Gratis.'], gambar: [{ f: 'web_data_trial', alt: 'Formulir data trial: email, nomor HP, bidang usaha' }] },
+  { judul: 'Masuk ke Dashboard', butir: ['Ketik Password Anda.', 'Tekan Masuk ke Dashboard.'], gambar: [{ f: 'web_masuk_pertama', alt: 'Kolom password dan tombol Masuk ke Dashboard' }] },
+  { judul: 'Siapkan semua modul (sekali saja)', pengantar: 'Jangan menutup halaman sebelum selesai.', butir: ['Di Dashboard tekan Siapkan Sekarang.', 'Tunggu sampai muncul keterangan "Semua database siap". Setelah itu ERP siap dipakai.'], gambar: [{ f: 'web_siapkan', alt: 'Tombol Siapkan Sekarang di Dashboard' }] },
 ];
 
 const bagianB: Langkah[] = [
-  { judul: 'Buka ERP dan masuk', butir: ['Buka app.bedahdata.online, isi Username.', 'Isi Password.', 'Klik Masuk.'], gambar: [{ f: 'p16_1', alt: 'Layar masuk ERP' }] },
-  { judul: 'Klik "Aktifkan lisensi penuh"', pengantar: 'Kode lisensi dikirim ke email yang Anda isi saat membeli, biasanya dalam beberapa menit.', butir: ['Klik tulisan Aktifkan lisensi penuh di bagian atas halaman.'], gambar: [{ f: 'p17_1', alt: 'Tulisan Aktifkan lisensi penuh di bagian atas halaman' }] },
-  { judul: 'Tempel kode lisensi', pengantar: 'Kode pada gambar diburamkan. Huruf besar atau kecil dan spasi di pinggir tidak masalah. Satu kode hanya untuk satu database.', butir: ['Tempel kode lisensi Anda di kolom (format ERP-XXXXX-XXXXX-XXXXX-XX).', 'Klik Aktifkan.'], gambar: [{ f: 'p18_1', alt: 'Kotak Aktivasi Lisensi: tempel kode lalu Aktifkan' }] },
-  { judul: 'Buka Pengaturan', pengantar: 'Setelah muncul pesan "berhasil diaktifkan", klik Pengaturan di menu kiri.', butir: ['Klik Pengaturan di menu kiri.'], gambar: [{ f: 'p19_1', alt: 'Menu Pengaturan di sisi kiri' }] },
-  { judul: 'Pastikan paket aktif', pengantar: 'Naik dari Standar ke Pro? Tempel kode Pro yang baru di kolom "Aktifkan / Ganti Lisensi" pada tab yang sama. Tidak perlu memasang ulang.', butir: ['Buka tab Lisensi.', 'Klik Refresh Status. Paket Anda tampil sebagai STANDARD atau PRO.'], gambar: [{ f: 'p20_1', alt: 'Tab Lisensi dengan tombol Refresh Status' }] },
+  { judul: 'Ambil kode lisensi dari email', pengantar: 'Setelah pembayaran, kode dikirim otomatis ke email yang Anda isi saat membeli, biasanya dalam beberapa menit. Cek juga folder Spam atau Promosi.', butir: ['Buka email berjudul "Kode lisensi ERP Studio".', 'Salin kodenya (format ERP-XXXXX-XXXXX-XXXXX-XX).'], gambar: [] },
+  { judul: 'Tekan "Aktifkan lisensi penuh"', pengantar: 'Masuk dulu ke ERP di app.bedahdata.online seperti biasa.', butir: ['Tekan tulisan Aktifkan lisensi penuh di bagian atas halaman.'], gambar: [{ f: 'web_aktifkan', alt: 'Tulisan Aktifkan lisensi penuh di bagian atas halaman' }] },
+  { judul: 'Tempel kode lisensi', pengantar: 'Kode pada gambar diburamkan. Satu kode hanya untuk satu database. Data yang Anda isi selama trial tetap ada.', butir: ['Tempel kode di kolom.', 'Tekan Aktifkan.'], gambar: [{ f: 'web_tempel_kode', alt: 'Kotak Aktivasi Lisensi: tempel kode lalu Aktifkan' }] },
+  { judul: 'Pastikan paket sudah aktif', pengantar: 'Naik dari Standar ke Pro? Masukkan kode Pro di tab yang sama.', butir: ['Buka menu Pengaturan (di HP, tekan dulu tombol menu di kiri atas).', 'Buka tab Lisensi, lalu tekan Refresh Status. Paket Anda tampil di baris Paket.'], gambar: [{ f: 'web_menu_pengaturan', alt: 'Menu Pengaturan' }, { f: 'web_status_lisensi', alt: 'Tab Lisensi dengan tombol Refresh Status' }] },
 ];
 
 const tanya = [
   { q: 'Apakah perlu memasang aplikasi?', a: 'Tidak. ERP Studio dibuka lewat browser di app.bedahdata.online. Di HP Anda bisa menambahkannya ke layar utama supaya terbuka seperti aplikasi.' },
   { q: 'Apakah data saya disimpan di server Bedah Data?', a: 'Tidak. Data usaha tersimpan sebagai Google Sheets di Google Drive Anda sendiri. Penjelasan lengkap ada di <a href="/privacy/">kebijakan privasi</a>.' },
-  { q: 'Tab Lisensi atau tab Pengaturan lain tidak terlihat.', a: 'Selesaikan dulu Siapkan Sekarang di Dashboard (langkah A8), lalu muat ulang halaman dan masuk lagi. Tab akan muncul setelah itu.' },
+  { q: 'Tab Lisensi atau tab Pengaturan lain tidak terlihat.', a: 'Selesaikan dulu Siapkan Sekarang di Dashboard (langkah A6), lalu muat ulang halaman dan masuk lagi. Tab akan muncul setelah itu.' },
   { q: 'Bisakah satu kode dipakai di dua database?', a: 'Tidak. Satu kode terikat ke satu database. Bila berganti akun Google atau database, hubungi kami lewat WhatsApp.' },
   { q: 'Kode lisensi belum masuk ke email.', a: 'Biasanya tiba dalam beberapa menit. Cek folder Spam atau Promosi. Kalau setelah 10 menit belum ada, hubungi kami lewat WhatsApp dan sebutkan email yang Anda pakai saat membeli.' },
   { q: 'Saya sudah memakai ERP Studio versi lama (alamat berakhiran /exec).', a: 'Versi lama tetap berjalan seperti biasa dan data Anda tetap di Google Drive Anda. Panduan versi lama ada di bagian paling bawah halaman ini. Ingin pindah ke versi web? Hubungi kami lewat WhatsApp, kami bantu.' },
@@ -54,7 +52,7 @@ const tanya = [
       <span class="eyebrow terang">Panduan mulai</span>
       <h1>Mulai ERP Studio dari HP atau laptop, data tetap di Google Drive Anda</h1>
       <p>
-        ERP Studio kini berjalan langsung di browser. Delapan langkah untuk mulai mencoba, lalu lima langkah
+        ERP Studio kini berjalan langsung di browser. Enam langkah untuk mulai mencoba, lalu empat langkah
         untuk memasukkan kode lisensi. Sekitar 10 menit untuk pertama kali. Kalau bingung, kami bantu lewat WhatsApp.
       </p>
       <p class="tombol-tengah">
@@ -71,8 +69,9 @@ const tanya = [
         <div class="tautan-video">
           <a class="btn btn-primary" href={APP_ERP} data-sumber="mulai-buka-app">Buka app.bedahdata.online</a>
           <a class="btn btn-ghost" href={VIDEO_B} target="_blank" rel="noopener" data-sumber="mulai-video-b">&#9654; Video: coba gratis dan memasukkan kode</a>
+          <a class="btn btn-ghost" href={PDF} target="_blank" rel="noopener" data-sumber="mulai-pdf-web">Panduan PDF</a>
         </div>
-        <p class="lompat">Lompat ke: <a href="#bagian-a">A. Mulai dan coba gratis (8 langkah)</a> · <a href="#bagian-b">B. Memasukkan kode lisensi (5 langkah)</a> · <a href="#tanya">Pertanyaan umum</a> · <a href="#versi-lama">Pengguna versi lama</a></p>
+        <p class="lompat">Lompat ke: <a href="#bagian-a">A. Mulai dan coba gratis (6 langkah)</a> · <a href="#bagian-b">B. Memasukkan kode lisensi (4 langkah)</a> · <a href="#tanya">Pertanyaan umum</a> · <a href="#versi-lama">Pengguna versi lama</a></p>
     </div>
   </section>
 
@@ -140,7 +139,7 @@ const tanya = [
         </p>
         <p class="tautan-video">
           <a class="btn btn-ghost" href={VIDEO_A} target="_blank" rel="noopener" data-sumber="mulai-video-a">&#9654; Video memasang versi lama</a>
-          <a class="btn btn-ghost" href={PDF} target="_blank" rel="noopener" data-sumber="mulai-pdf">Panduan PDF versi lama</a>
+          <a class="btn btn-ghost" href={PDF_LAMA} target="_blank" rel="noopener" data-sumber="mulai-pdf">Panduan PDF versi lama</a>
           <a class="btn btn-ghost" href="https://erp.bedahdata.online/daftar" data-sumber="mulai-alamat-singkat">Buat alamat singkat versi lama</a>
         </p>
       </div>
