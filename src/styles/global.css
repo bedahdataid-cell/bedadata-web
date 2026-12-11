@@ -8,7 +8,7 @@
   /* --- Warna brand (rules/brand.md — jangan tambah warna di luar ini) --- */
   --green: #2ecc58;
   --green-dark: #22a847;
-  --green-deep: #1b8c3a; /* untuk teks hijau di atas putih: kontras cukup */
+  --green-deep: #167936; /* teks hijau di latar terang: kontras 5,1–5,5 (WCAG AA). Dulu #1b8c3a = 4,0 di --bg, gagal (pindai impeccable 11 Des 2026) */
   /* Aksen kedua (owner 14 Nov 2026): oranye = "perhatian / masalah", hijau = "solusi".
      #FF6B2C hanya untuk bidang/bentuk (kontras teks di putih ~2,8:1). Teks oranye pakai --oranye-deep (5,2:1). */
   --oranye: #ff6b2c;
@@ -331,7 +331,8 @@ section {
    Hemat: maksimal 1 frasa per kartu/paragraf. Teks tetap warna aslinya (kontras aman). */
 mark.stabilo,
 .stabilo {
-  color: inherit;
+  /* Teks di atas stabilo = warna judul (7,5:1). Warna induk (hijau/abu) hanya 3,3:1 di atas oranye. */
+  color: var(--heading);
   background: linear-gradient(transparent 58%, rgba(255, 107, 44, 0.45) 58%, rgba(255, 107, 44, 0.45) 92%, transparent 92%);
   padding: 0 0.08em;
   -webkit-box-decoration-break: clone;
@@ -557,10 +558,10 @@ mark.stabilo,
 }
 
 .prose blockquote {
-  border-left: 4px solid var(--green);
+  border: 1px solid rgba(46, 204, 88, 0.45);
   background: var(--bg);
   padding: 18px 22px;
-  border-radius: 0 12px 12px 0;
+  border-radius: 12px;
   font-size: 16.5px;
 }
 
@@ -765,3 +766,7 @@ mark.stabilo,
   .site-footer li,
   footer li { margin: 0; }
 }
+
+/* --- Tipografi rapi (pindai impeccable 11 Des 2026): judul seimbang, paragraf tanpa satu kata menggantung --- */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption, blockquote { text-wrap: pretty; }

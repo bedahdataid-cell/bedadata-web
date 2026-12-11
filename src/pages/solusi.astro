@@ -283,7 +283,7 @@ const bidang = [
     right: 16px;
     background: var(--heading);
     color: #fff;
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -304,7 +304,7 @@ const bidang = [
 
   .catatan {
     text-align: center;
-    max-width: 700px;
+    max-width: min(700px, 68ch);
     margin: 32px auto 0;
     font-size: 15px;
     color: var(--text-muted);
@@ -440,8 +440,7 @@ const bidang = [
   /* ---------- Batas jujur ---------- */
   .batas {
     background: #fff;
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--green);
+    border: 1px solid rgba(46, 204, 88, 0.45);
     border-radius: var(--radius);
     padding: clamp(26px, 3.5vw, 38px);
   }

@@ -79,6 +79,7 @@ const schema = faqSchema(faqHarga, `${SITE.url}/harga#faq`);
 
   <section>
     <div class="wrap">
+      <h2 class="visually-hidden">Pilihan paket</h2>
       <Harga />
 
       <p class="reveal" data-promo-info style="text-align:center;margin-top:18px;font-size:15px">
@@ -232,6 +233,7 @@ const schema = faqSchema(faqHarga, `${SITE.url}/harga#faq`);
 
   .hitungan p {
     font-size: 15.8px;
+    max-width: 68ch;
   }
 
   /* ---------- Jalur Custom ---------- */
@@ -264,7 +266,7 @@ const schema = faqSchema(faqHarga, `${SITE.url}/harga#faq`);
   }
 
   .jujur {
-    border-top: 4px solid var(--green);
+    border-color: rgba(46, 204, 88, 0.45);
   }
 
   .jujur h3 {
